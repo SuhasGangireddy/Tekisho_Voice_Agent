@@ -11,4 +11,4 @@ flask-cors
 livekit-plugins-silero
 openai
 pinecone
-    
+pymongo

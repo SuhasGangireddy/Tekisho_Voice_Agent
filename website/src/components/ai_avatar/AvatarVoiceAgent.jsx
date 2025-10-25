@@ -28,7 +28,10 @@ const AvatarVoiceAgent = () => {
     participant: localParticipant.localParticipant,
   });
   const trackRefs = useTracks([Track.Source.Camera]);
-  const localCamTrackRef = trackRefs.find((trackRef) => trackRef.participant.name = 'admin');
+  // Look for avatar video tracks (not just 'admin' participant)
+  const avatarVideoTrack = trackRefs.find((trackRef) => 
+    trackRef.participant.name !== 'admin' && trackRef.publication?.source === Track.Source.Camera
+  );
 
   const [messages, setMessages] = useState([]);
 
@@ -46,7 +49,11 @@ const AvatarVoiceAgent = () => {
         <BarVisualizer state={state} barCount={5} trackRef={audioTrack} />
       </div>
       <>
-      {localCamTrackRef ? <VideoTrack trackRef={localCamTrackRef} /> : <div>Calling the Concierce...</div>}
+      {avatarVideoTrack ? (
+        <VideoTrack trackRef={avatarVideoTrack} />
+      ) : (
+        <div>Connecting to AI Avatar...</div>
+      )}
       </>
       <div className="control-section">
         <VoiceAssistantControlBar />

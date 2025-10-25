@@ -48,7 +48,7 @@ const LiveKitWidget = ({ setShowSupport }) => {
             serverUrl={import.meta.env.VITE_LIVEKIT_URL}
             token={token}
             connect={true}
-            video={false}
+            video={true}
             audio={true}
             onDisconnected={() => {
               setShowSupport(false);

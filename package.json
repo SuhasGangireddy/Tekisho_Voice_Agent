@@ -1,4 +1,16 @@
 {
+  "name": "tekisho-ai-avatar-new",
+  "version": "1.0.0",
+  "description": "AI Avatar System with RAG + MongoDB Integration",
+  "scripts": {
+    "start": "start_all.bat",
+    "start:ps": "powershell -ExecutionPolicy Bypass -File start_all.ps1",
+    "start:frontend": "cd website && npm run dev",
+    "start:backend": "cd backend && python server.py",
+    "start:agent": "cd backend && python agent.py dev",
+    "install:all": "cd website && npm install && cd ../backend && pip install -r requirements.txt",
+    "build": "cd website && npm run build"
+  },
   "dependencies": {
     "@livekit/components-react": "^2.9.15",
     "@livekit/components-styles": "^1.1.6",
